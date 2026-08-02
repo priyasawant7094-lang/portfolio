@@ -45,7 +45,7 @@ export const navLinks = [
 ];
 
 export const stats = [
-  { value: 3, suffix: '+', label: 'Projects Completed' },
+  { value: 4, suffix: '+', label: 'Projects Completed' },
   { value: 5, suffix: '+', label: 'Technical Skills' },
   { value: null, label: 'Data Analytics Enthusiast' },
   { value: null, label: 'Continuous Learner' },
@@ -228,6 +228,26 @@ export const projects: Project[] = [
       'Regional Breakdown',
       'Interactive Charts',
       'KPI Cards',
+    ],
+    github: 'https://github.com/priyasawant7094-lang',
+  },
+  {
+    id: 'netflix-tableau',
+    title: 'Netflix Data Analysis Dashboard',
+    category: 'Data Visualization',
+    image:
+      'https://images.pexels.com/photos/5082566/pexels-photo-5082566.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2',
+    description:
+      'Built an interactive Tableau dashboard analyzing Netflix content library — titles, genres, release trends, and country-wise distribution. Designed visual stories that surface content gaps and viewing trends to support content strategy decisions.',
+    technologies: ['Tableau', 'Excel', 'Data Cleaning'],
+    features: [
+      'Content Type Breakdown (Movies vs TV Shows)',
+      'Genre & Category Distribution',
+      'Release Year Trend Analysis',
+      'Country-wise Content Mapping',
+      'Rating Distribution',
+      'Interactive Filters & KPI Cards',
+      'Data-driven Content Insights',
     ],
     github: 'https://github.com/priyasawant7094-lang',
   },

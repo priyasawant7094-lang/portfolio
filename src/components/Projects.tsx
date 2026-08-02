@@ -243,7 +243,7 @@ export function Projects() {
               Real <span className="gradient-text">projects</span>, real insights
             </>
           }
-          subtitle="Three completed projects spanning machine learning and business intelligence."
+          subtitle="Four completed projects spanning data visualization and machine learning."
         />
 
         <div className="reveal mt-10 flex flex-wrap justify-center gap-2">
