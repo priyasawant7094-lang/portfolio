@@ -2,7 +2,6 @@ import {
   BarChart3,
   Database,
   Code2,
-  Brain,
   Users,
   LineChart,
   Activity,
