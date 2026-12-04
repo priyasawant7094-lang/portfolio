@@ -257,7 +257,7 @@ export const education = [
     degree: 'Bachelor of Engineering (Computer Engineering)',
     institution: "SSPM's College of Engineering, Kankavli",
     period: '2022 – 2026',
-    cgpa: '7.15',
+    cgpa: '6.58',
     description:
       'Building a strong foundation in computer science, programming, data structures, algorithms, database management, and data analytics. Developing proficiency in Python, SQL, Power BI, and machine learning. Completed projects in deep learning, business intelligence, and data visualization.',
     status: 'Pursuing',
@@ -305,11 +305,58 @@ export const certificates: Certificate[] = [
 ];
 
 export const achievements = [
-  'Developed multiple Power BI dashboards using real-world datasets.',
+  'Developed multiple Power BI and Tableau dashboards using real-world datasets.',
   'Applied SQL and Power BI to derive business insights from raw data.',
   'Completed industry-recognized certifications in Data Analytics, Python, Cybersecurity, and Data Visualization.',
   'Strong understanding of data analysis, reporting, and dashboard development.',
 ];
 
+export const resumeSkillGroups = [
+  { title: 'Languages', skills: ['Python', 'SQL'] },
+  { title: 'Visualization', skills: ['Power BI', 'Tableau', 'Microsoft Excel'] },
+  { title: 'Database', skills: ['MySQL'] },
+  {
+    title: 'Core Skills',
+    skills: [
+      'Data Cleaning',
+      'DAX & Power Query',
+      'Data Visualization',
+      'Dashboard Development',
+      'Business Intelligence',
+      'Data Analysis',
+    ],
+  },
+  { title: 'Tools', skills: ['GitHub', 'VS Code'] },
+  { title: 'Currently Learning', skills: ['DAX optimization', 'Power Query M'] },
+];
+
+export const resumeProjects = [
+  {
+    title: 'Smart Hospital Dashboard',
+    technologies: ['Power BI', 'Excel'],
+    bullets: [
+      'Built an interactive healthcare dashboard covering patient demographics, wait times, and referral trends across multiple departments.',
+      'Designed KPI reports and drill-down visuals that helped highlight bottlenecks in patient flow, supporting faster, data-driven decisions.',
+    ],
+  },
+  {
+    title: 'Superstore Sales Dashboard',
+    technologies: ['Power BI', 'Excel'],
+    bullets: [
+      'Built an interactive sales dashboard analyzing revenue, profit margin, and customer trends across regions and product categories.',
+      'Surfaced actionable insights on top-performing products and underperforming segments using DAX measures and cross-filtered visuals.',
+    ],
+  },
+  {
+    title: 'Netflix Dashboard using Tableau',
+    technologies: ['Tableau', 'Excel/CSV Dataset', 'Data Visualization'],
+    bullets: [
+      'Built an interactive Tableau dashboard analyzing 8,800+ Netflix titles across 190+ countries, covering genres, ratings, release years, and content type.',
+      'Designed dynamic filters for title-level detail and an area chart tracking content growth from 2008–2020.',
+      'Mapped content availability by country and surfaced the Top 10 genres, enabling stakeholders to compare Movies vs. TV Shows and spot genre popularity trends at a glance.',
+    ],
+  },
+];
+
 export const resumeSummary =
-  'Motivated and detail-oriented Computer Engineering student with skills in Data Analytics, Power BI, SQL, Python, and Data Visualization. Experienced in developing interactive dashboards and analytical solutions to transform data into meaningful business insights. Seeking an opportunity to apply analytical and problem-solving skills in a Data Analyst role.';
+  'Detail-oriented Computer Engineering student with hands-on experience building interactive dashboards in Power BI and Tableau, working with SQL for data querying, and using Python for data cleaning and exploration. Skilled at turning raw datasets into clear, actionable business insights. Looking to bring strong analytical and problem-solving skills to a Data Analyst role.';

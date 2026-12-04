@@ -149,7 +149,7 @@ export function Hero() {
               View Projects
               <ArrowRight className="h-4 w-4" />
             </button>
-            <a href="/documents/Priya_Sawant_Resume_.pdf" download target="_blank" rel="noopener noreferrer" className="btn-ghost">
+            <a href="/documents/Priya_Sawant_Resume.pdf" download target="_blank" rel="noopener noreferrer" className="btn-ghost">
               <Download className="h-4 w-4" />
               Download Resume
             </a>

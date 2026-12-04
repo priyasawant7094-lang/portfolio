@@ -15,8 +15,8 @@ import {
 } from 'lucide-react';
 import {
   resumeSummary,
-  skillGroups,
-  projects,
+  resumeSkillGroups,
+  resumeProjects,
   education,
   certificates,
   achievements,
@@ -39,10 +39,6 @@ function SectionDivider({ title, icon }: { title: string; icon: React.ReactNode 
 }
 
 export function Resume() {
-  const techSkillGroups = skillGroups.filter((g) =>
-    ['Languages', 'Visualization & Tools', 'Core Analytics'].includes(g.title)
-  );
-
   return (
     <section id="resume" className="section-pad relative">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -72,7 +68,7 @@ export function Resume() {
             </div>
           </div>
           <a
-            href="/documents/Priya_Sawant_Resume_.pdf"
+            href="/documents/Priya_Sawant_Resume.pdf"
             download
             target="_blank"
             rel="noopener noreferrer"
@@ -166,17 +162,17 @@ export function Resume() {
             <div>
               <SectionDivider title="Skills" icon={<Wrench className="h-4 w-4" />} />
               <div className="space-y-2">
-                {techSkillGroups.map((g) => (
+                {resumeSkillGroups.map((group) => (
                   <div
-                    key={g.title}
+                    key={group.title}
                     className="grid gap-2 text-sm"
                     style={{ gridTemplateColumns: '140px 1fr' }}
                   >
                     <span className="font-semibold text-blue-600 dark:text-blue-400">
-                      {g.title}
+                      {group.title}
                     </span>
                     <span className="text-slate-600 dark:text-slate-300">
-                      {g.skills.map((s) => s.name).join(', ')}
+                      {group.skills.join(', ')}
                     </span>
                   </div>
                 ))}
@@ -185,7 +181,7 @@ export function Resume() {
                   style={{ gridTemplateColumns: '140px 1fr' }}
                 >
                   <span className="font-semibold text-blue-600 dark:text-blue-400">
-                    Languages
+                    Languages Spoken
                   </span>
                   <span className="text-slate-600 dark:text-slate-300">
                     English, Hindi, Marathi
@@ -198,31 +194,23 @@ export function Resume() {
             <div>
               <SectionDivider title="Projects" icon={<FolderGit2 className="h-4 w-4" />} />
               <div className="space-y-5">
-                {projects.map((p) => (
-                  <div key={p.id}>
+                {resumeProjects.map((project) => (
+                  <div key={project.title}>
                     <div className="flex flex-wrap items-baseline gap-2">
                       <span className="font-display text-sm font-bold text-slate-900 dark:text-white">
-                        {p.title}
+                        {project.title}
                       </span>
                       <span className="text-xs italic text-slate-500 dark:text-slate-400">
-                        — {p.technologies.join(', ')}
+                        — {project.technologies.join(', ')}
                       </span>
-                      <a
-                        href={p.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="ml-auto inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400"
-                      >
-                        <Github className="h-3 w-3" /> GitHub
-                      </a>
                     </div>
                     <ul className="mt-1.5 space-y-1 pl-4">
-                      {p.features.slice(0, 3).map((f) => (
+                      {project.bullets.map((bullet) => (
                         <li
-                          key={f}
+                          key={bullet}
                           className="list-disc text-xs leading-relaxed text-slate-600 dark:text-slate-300"
                         >
-                          {f}
+                          {bullet}
                         </li>
                       ))}
                     </ul>
@@ -283,7 +271,7 @@ export function Resume() {
                   'Data Analytics',
                   'Data Visualization',
                   'Business Intelligence',
-                  'Machine Learning',
+                  'Storytelling with Data',
                   'Power BI Dashboard Development',
                   'Continuous Learning',
                 ].map((interest) => (
