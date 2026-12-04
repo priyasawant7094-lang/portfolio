@@ -302,12 +302,19 @@ export const certificates: Certificate[] = [
     file: '/certificates/Microsoft_Learn.pdf',
     color: 'from-cyan-500 to-blue-600',
   },
+  {
+    title: 'Generative AI for All',
+    issuer: 'Infosys Springboard',
+    file: '/certificates/AI_1.pdf',
+    color: 'from-blue-500 to-cyan-600',
+  },
 ];
 
 export const achievements = [
   'Developed multiple Power BI and Tableau dashboards using real-world datasets.',
   'Applied SQL and Power BI to derive business insights from raw data.',
   'Completed industry-recognized certifications in Data Analytics, Python, Cybersecurity, and Data Visualization.',
+  'Completed the Generative AI for All course through Infosys Springboard.',
   'Strong understanding of data analysis, reporting, and dashboard development.',
 ];
 
