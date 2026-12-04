@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   Download,
   FileText,
@@ -12,6 +13,8 @@ import {
   Linkedin,
   Github,
   Sparkles,
+  Filter,
+  RotateCcw,
 } from 'lucide-react';
 import {
   resumeSummary,
@@ -38,7 +41,23 @@ function SectionDivider({ title, icon }: { title: string; icon: React.ReactNode 
   );
 }
 
+const issuerOptions = Array.from(
+  new Set(certificates.map((certificate) => certificate.issuer))
+);
+const categoryOptions = Array.from(
+  new Set(certificates.map((certificate) => certificate.category))
+);
+
 export function Resume() {
+  const [issuerFilter, setIssuerFilter] = useState('All');
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const filteredCertificates = certificates.filter(
+    (certificate) =>
+      (issuerFilter === 'All' || certificate.issuer === issuerFilter) &&
+      (categoryFilter === 'All' || certificate.category === categoryFilter)
+  );
+  const hasFilters = issuerFilter !== 'All' || categoryFilter !== 'All';
+
   return (
     <section id="resume" className="section-pad relative">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -222,30 +241,95 @@ export function Resume() {
             {/* Certifications */}
             <div>
               <SectionDivider title="Certifications" icon={<Award className="h-4 w-4" />} />
-              <div className="grid gap-3 sm:grid-cols-2">
-                {certificates.map((cert) => (
-                  <a
-                    key={cert.title + cert.issuer}
-                    href={cert.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white/40 p-3 transition-all duration-300 hover:border-blue-400 hover:shadow-glow dark:border-slate-700/70 dark:bg-slate-800/40 dark:hover:border-blue-500"
-                  >
-                    <span
-                      className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${cert.color} text-white`}
+              <div className="mb-5 rounded-2xl border border-slate-200/70 bg-white/30 p-4 dark:border-slate-700/70 dark:bg-slate-800/30">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                    <Filter className="h-4 w-4 text-blue-500" />
+                    Filter credentials
+                  </div>
+                  {hasFilters && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIssuerFilter('All');
+                        setCategoryFilter('All');
+                      }}
+                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 transition-colors hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
                     >
-                      <FileText className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
-                        {cert.title}
-                      </p>
-                      <p className="text-[10px] text-slate-500">{cert.issuer}</p>
-                    </div>
-                    <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400 opacity-0 transition-opacity group-hover:opacity-100" />
-                  </a>
-                ))}
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      Clear filters
+                    </button>
+                  )}
+                </div>
+                <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Issuer
+                    <select
+                      value={issuerFilter}
+                      onChange={(event) => setIssuerFilter(event.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2.5 text-sm font-medium text-slate-700 outline-none transition-colors focus:border-blue-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+                    >
+                      <option value="All">All issuers</option>
+                      {issuerOptions.map((issuer) => (
+                        <option key={issuer} value={issuer}>
+                          {issuer}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Category
+                    <select
+                      value={categoryFilter}
+                      onChange={(event) => setCategoryFilter(event.target.value)}
+                      className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2.5 text-sm font-medium text-slate-700 outline-none transition-colors focus:border-blue-500 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-200"
+                    >
+                      <option value="All">All categories</option>
+                      {categoryOptions.map((category) => (
+                        <option key={category} value={category}>
+                          {category}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  Showing {filteredCertificates.length} of {certificates.length} credentials
+                </p>
               </div>
+              {filteredCertificates.length > 0 ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {filteredCertificates.map((cert) => (
+                    <a
+                      key={cert.title + cert.issuer}
+                      href={cert.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-start gap-3 rounded-xl border border-slate-200/70 bg-white/40 p-3 transition-all duration-300 hover:border-blue-400 hover:shadow-glow dark:border-slate-700/70 dark:bg-slate-800/40 dark:hover:border-blue-500"
+                    >
+                      <span
+                        className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${cert.color} text-white`}
+                      >
+                        <FileText className="h-4 w-4" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
+                          {cert.title}
+                        </p>
+                        <p className="text-[10px] text-slate-500">{cert.issuer}</p>
+                        <span className="mt-1 inline-flex rounded-full bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-600 dark:text-blue-400">
+                          {cert.category}
+                        </span>
+                      </div>
+                      <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-blue-400 opacity-0 transition-opacity group-hover:opacity-100" />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500 dark:border-slate-700 dark:text-slate-400">
+                  No credentials match these filters.
+                </p>
+              )}
             </div>
 
             {/* Achievements */}

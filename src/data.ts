@@ -264,9 +264,17 @@ export const education = [
   },
 ];
 
+export type CertificateCategory =
+  | 'Data Analytics'
+  | 'Python'
+  | 'Cybersecurity'
+  | 'Data Visualization'
+  | 'Generative AI';
+
 export type Certificate = {
   title: string;
   issuer: string;
+  category: CertificateCategory;
   file: string;
   color: string;
 };
@@ -275,36 +283,42 @@ export const certificates: Certificate[] = [
   {
     title: 'Data Analytics Job Simulation',
     issuer: 'Deloitte',
+    category: 'Data Analytics',
     file: '/certificates/Priya_Sawant_591726.pdf',
     color: 'from-blue-600 to-blue-800',
   },
   {
     title: 'Python 101 for Data Science',
     issuer: 'IBM Cognitive Class',
+    category: 'Python',
     file: '/certificates/IBM_PY0101EN_Certificate___Cognitive_Class.pdf',
     color: 'from-sky-500 to-blue-600',
   },
   {
     title: 'Cybersecurity Essentials',
     issuer: 'Cisco Networking Academy',
+    category: 'Cybersecurity',
     file: '/certificates/Microsoft_Learn.pdf',
     color: 'from-slate-600 to-slate-800',
   },
   {
     title: 'Data Visualisation: Empowering Business with Effective Insights',
     issuer: 'Tata Forage',
+    category: 'Data Visualization',
     file: '/certificates/python1.pdf',
     color: 'from-indigo-500 to-blue-700',
   },
   {
     title: 'Data Analytics Essentials',
     issuer: 'Cisco Networking Academy',
+    category: 'Data Analytics',
     file: '/certificates/Microsoft_Learn.pdf',
     color: 'from-cyan-500 to-blue-600',
   },
   {
     title: 'Generative AI for All',
     issuer: 'Infosys Springboard',
+    category: 'Generative AI',
     file: '/certificates/AI_1.pdf',
     color: 'from-blue-500 to-cyan-600',
   },
