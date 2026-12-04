@@ -208,7 +208,7 @@ export const projects: Project[] = [
       'Interactive Filters',
       'Data-driven Decision Making',
     ],
-    github: 'https://github.com/priyasawant7094-lang',
+    github: 'https://github.com/priyasawant7094-lang/hospital-er-visits-dashboard..git',
   },
   {
     id: 'superstore-sales',
@@ -228,7 +228,7 @@ export const projects: Project[] = [
       'Interactive Charts',
       'KPI Cards',
     ],
-    github: 'https://github.com/priyasawant7094-lang',
+    github: 'https://github.com/priyasawant7094-lang/-Sales-Dashboard.git',
   },
   {
     id: 'netflix-tableau',
@@ -248,7 +248,7 @@ export const projects: Project[] = [
       'Interactive Filters & KPI Cards',
       'Data-driven Content Insights',
     ],
-    github: 'https://github.com/priyasawant7094-lang',
+    github: 'https://github.com/priyasawant7094-lang/Netflix-Tableau-Dashboard.git',
   },
 ];
 
